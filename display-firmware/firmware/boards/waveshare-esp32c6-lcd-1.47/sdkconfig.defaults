@@ -1,0 +1,27 @@
+# Unit01 D-3 serial flash_id: ESP32-C6FH8, embedded/detected Flash 8 MB; no PSRAM (C6 has
+# none), WiFi6+BLE5. Vendor demo needs IDF >= 5.3.1; we build on 5.5.x.
+CONFIG_IDF_TARGET="esp32c6"
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="boards/waveshare-esp32c6-lcd-1.47/partitions.csv"
+
+# Console on UART0: D-4's PRIMARY branch is a board USB-UART bridge (1a86:7523,
+# the vendor FAQ mandates a CH34x driver for Mac flashing). If D-4 instead reads
+# 303a:1001 (C6 native USB), rebuild this board with sdkconfig.nativeusb layered
+# on top — runbook R1 decides by evidence, no guessing either way.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+# the 172x320 layout: ring values (16), sub-lines and cores (12), tile values (28),
+# RUN/QUE values (40)
+CONFIG_LV_FONT_MONTSERRAT_12=y
+CONFIG_LV_FONT_MONTSERRAT_24=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+CONFIG_LV_FONT_MONTSERRAT_32=y
+CONFIG_LV_FONT_MONTSERRAT_40=y
+
+# No PSRAM on C6: display.c already pins its one LVGL strip buffer to
+# DMA-capable internal RAM (13.75 KB at 40 rows; the vendor demo runs 20 rows —
+# STRIP_ROWS in display.c is the knob if the heap budget gets tight).
+
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+CONFIG_MBEDTLS_DYNAMIC_BUFFER=y

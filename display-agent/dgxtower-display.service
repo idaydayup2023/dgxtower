@@ -1,0 +1,29 @@
+[Unit]
+Description=DGX Tower local display telemetry
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+DynamicUser=yes
+EnvironmentFile=-/etc/dgxtower-display/inference.env
+ExecStart=/usr/bin/python3 -I /opt/dgxtower-display/sparkesp32_agent.py --no-serial --bind @SPARK_IP@ --http-port 8787
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+IPAddressDeny=any
+IPAddressAllow=localhost @SPARK_IP@/32 @DISPLAY_IP@/32
+UMask=0077
+TasksMax=64
+[Install]
+WantedBy=multi-user.target

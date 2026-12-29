@@ -1,0 +1,6 @@
+# Bench variant (D-4 branch: the port enumerates 303a:1001, i.e. the C6's native
+# USB-Serial/JTAG is what the cable reaches). Layer over sdkconfig.defaults to move
+# console + agent feed onto the native USB port; build with VARIANT=nativeusb.
+# Selected by `list_ports -v` evidence, not by guessing (runbook R1).
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# CONFIG_ESP_CONSOLE_UART_DEFAULT is not set
