@@ -1,5 +1,12 @@
 # DGX Tower — 10-Inch 12U Airflow Case System
 
+> **Fork licensing:** The independently authored extensions that the maintainer
+> can license are offered under [MITNC-1.0 (MIT + NO CLAUDE)](LICENSE).
+> This is not a blanket license over the original DGX Tower hardware or other
+> third-party materials. Existing MIT rights remain intact. See [license scope](LICENSE)
+> before reuse. The original project description is preserved below.
+
+
 **Precision 3D-printable, zero-support cooling architecture** for a **10-inch 12U DeskPi RackMate T2 (`DP-0048`)** housing **4× NVIDIA GB10** (*DGX Spark / ASUS Ascent GX10 / Dell Pro Max GB10 / Lenovo ThinkStation PGX / Acer Veriton GN100 / MSI EdgeXpert / HP ZGX Nano*) + **1× Minisforum MS-A2 Coordinator** + **1× backward TP-Link TL-SG108 2.5GbE Switch** + **1× Noctua NA-FC1 PWM Controller** + **10× ARCTIC P8 PWM PST Black (`80×80×25 mm`)** under **`750.1 W` continuous load**.
 
 > **Website & Printable Plans:** **[dgxtower.com](https://dgxtower.com)**
