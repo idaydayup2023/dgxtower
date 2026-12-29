@@ -1,4 +1,8 @@
-# SparkESP32
+# DGX Tower display firmware
+
+> **本项目使用 Wi-Fi 独立配对，不使用旧版 USB 部署流程。** 首次安装及 OTA、固件选型、接线见 [DGX_TOWER_DEPLOYMENT.md](../DGX_TOWER_DEPLOYMENT.md)，Spark 本机服务见 [display-agent](../display-agent/README.md)。下面保留上游说明作为来源参考；旧款板卡、USB 直连和快捷刷机命令不适用于本版。
+
+# SparkESP32（上游参考）
 
 **A status display and power light for the NVIDIA DGX Spark, on an ESP32 AMOLED board that costs under $40.**
 
@@ -256,20 +260,8 @@ make dist         # every board's release bundle in dist/
 python3 tools/devctl.py demoshot shot.png 70   # synthetic load + CRC-checked screenshot
 ```
 
-### Update a display attached to a Spark over SSH
-
-With ESP-IDF 5.5.x exported on the Mac, run from this directory:
-
-```bash
-tools/deploy_spark_display.sh daibo@192.168.2.204
-```
-
-The script builds the Waveshare C6 LCD-1.47 native-USB image by default, copies the split
-firmware bundle and agent to `~/SparkESP32` on the Spark, runs the Spark-side installer, then
-checks the agent version and protocol-3 USB handshake. Keep the display connected to the
-Spark during the update. Pass another `user@host` as the first argument to select another
-Spark; pass `waveshare-esp32c6-lcd-1.47 default` after the host when that board connects via
-a USB-UART bridge instead of native USB. The install preserves saved NVS settings.
+### DGX Tower 维护流程
+当前项目不使用旧的远程 USB 自动刷机脚本。使用 `tools/build_tower_release.sh` 构建两个 C6 固件变体，首次 USB 迁移只用 `tools/flash_tower.py`，此后 HTTPS OTA 只上传经过 SHA256 验证的应用镜像。Spark 本机 agent 单独安装，见 [display-agent/README.md](../display-agent/README.md)。
 
 Repo map, conventions and the release process are in [AGENTS.md](AGENTS.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md).

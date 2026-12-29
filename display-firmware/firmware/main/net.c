@@ -110,7 +110,10 @@ static bool read_net(const char *key,tower_net_t *n){
 static esp_err_t put_net(const char *key,const tower_net_t *n){
     nvs_handle_t h;esp_err_t e=nvs_open("sparkesp32",NVS_READWRITE,&h);if(e!=ESP_OK)return e;
     e=n?nvs_set_blob(h,key,n,sizeof(*n)):nvs_erase_key(h,key);
-    if(e==ESP_ERR_NVS_NOT_FOUND&&!n)e=ESP_OK;if(e==ESP_OK)e=nvs_commit(h);nvs_close(h);return e;
+    if(e==ESP_ERR_NVS_NOT_FOUND&&!n)e=ESP_OK;
+    if(e==ESP_OK)e=nvs_commit(h);
+    nvs_close(h);
+    return e;
 }
 static void read_active(tower_net_t *n){
     if(read_net("tower_net",n))return;
@@ -121,7 +124,8 @@ static void read_active(tower_net_t *n){
 }
 bool net_tower_pending(void){tower_net_t n;return read_net("tower_net_try",&n);}
 void net_tower_device_ip(char *buf,size_t len){
-    if(!len)return;buf[0]=0;
+    if(!len)return;
+    buf[0]=0;
     if(!s_netif||!net_wifi_is_connected())return;
     esp_netif_ip_info_t info;
     if(esp_netif_get_ip_info(s_netif,&info)==ESP_OK)snprintf(buf,len,IPSTR,IP2STR(&info.ip));

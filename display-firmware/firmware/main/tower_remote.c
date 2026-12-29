@@ -267,7 +267,8 @@ static esp_err_t config_post(httpd_req_t *r){
     mbedtls_platform_zeroize(body,r->content_len+1);free(body);
     if(!ok)return respond(r,"400 Bad Request","Invalid or unavailable setting");
     respond(r,"200 OK",reboot?"Network staged; rebooting. Automatic fallback if no real Wi-Fi feed.":"Saved");
-    if(reboot)reboot_after_reply();return ESP_OK;
+    if(reboot)reboot_after_reply();
+    return ESP_OK;
 }
 static esp_err_t ensure_rollback_anchor(const esp_partition_t *running){
     if(esp_ota_get_boot_partition()!=running||!operational())return ESP_ERR_INVALID_STATE;
